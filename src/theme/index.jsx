@@ -3,88 +3,79 @@ import { createTheme } from "@mui/material/styles";
 const clinikkTheme = createTheme({
   palette: {
     primary: {
-      main: "#673ab7",
-      light: "#9575cd",
-      dark: "#512da8",
+      main: "#000000",
+      light: "#333333",
+      dark: "#000000",
     },
     secondary: {
-      main: "#f50057",
-      light: "#f73378",
-      dark: "#ab003c",
+      main: "#E5007D",
+      light: "#ff4081",
+      dark: "#c51162",
     },
     background: {
-      default: "#f9fafb",
+      default: "#ffffff",
       paper: "#ffffff",
     },
     text: {
-      primary: "#212121",
-      secondary: "#757575",
-    },
-    info: {
-      main: "#29b6f6",
-    },
-    error: {
-      main: "#ff1744",
-    },
-    grey: {
-      // Additional grey color for borders, etc.
-      100: "#f9fafb",
-      300: "#e0e0e0",
+      primary: "#000000",
+      secondary: "#666666",
     },
   },
   typography: {
-    fontFamily: "Roboto, sans-serif",
+    fontFamily: "'Plus Jakarta Sans', 'Roboto', sans-serif",
     h1: {
       fontWeight: 700,
-      fontSize: "3rem",
+      fontSize: "2rem",
+      lineHeight: 1.2,
+      "@media (min-width:600px)": {
+        fontSize: "3.5rem",
+      },
     },
     h2: {
       fontWeight: 600,
-      fontSize: "2.5rem",
+      fontSize: "1.75rem",
+      lineHeight: 1.3,
+      "@media (min-width:600px)": {
+        fontSize: "2.5rem",
+      },
     },
     h3: {
       fontWeight: 500,
-      fontSize: "1.8rem",
+      fontSize: "1.5rem",
+      lineHeight: 1.4,
+      "@media (min-width:600px)": {
+        fontSize: "1.8rem",
+      },
     },
     body1: {
       fontSize: "1rem",
       lineHeight: 1.5,
     },
     button: {
-      textTransform: "none", // Remove uppercase transformation from buttons
+      textTransform: "none",
+      fontWeight: 500,
+      fontSize: "1rem",
     },
   },
   components: {
+    MuiContainer: {
+      styleOverrides: {
+        root: {
+          padding: "16px",
+          "@media (min-width:600px)": {
+            padding: "24px",
+          },
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
-          borderRadius: "8px",
-          fontWeight: 500, // Make button text semi-bold
-          padding: "10px 20px", // Adjust padding
-        },
-        containedPrimary: {
-          backgroundColor: "#673ab7",
-          color: "#fff",
-          "&:hover": {
-            backgroundColor: "#512da8",
-          },
-        },
-        outlined: {
-          // Example of styling outlined buttons
-          border: `1px solid #673ab7`,
-          color: "#673ab7",
-          "&:hover": {
-            border: `1px solid #512da8`,
-            backgroundColor: "rgba(103, 58, 183, 0.1)",
-            color: "#512da8",
-            borderColor: "#512da8",
-          },
-        },
-        text: {
-          color: "#673ab7",
-          "&:hover": {
-            backgroundColor: "rgba(103, 58, 183, 0.1)",
-            color: "#512da8",
+          borderRadius: "100px",
+          padding: "12px 24px",
+          width: "100%",
+          "@media (min-width:600px)": {
+            width: "auto",
           },
         },
       },
@@ -92,44 +83,8 @@ const clinikkTheme = createTheme({
     MuiCard: {
       styleOverrides: {
         root: {
-          boxShadow: "0px 2px 4px rgba(0, 0, 0, 0.1)",
-          borderRadius: "12px",
-        },
-      },
-    },
-
-    MuiAppBar: {
-      styleOverrides: {
-        root: {
-          backgroundColor: "#fff",
-          color: "#000",
-          boxShadow: "none", // Remove default box-shadow
-        },
-      },
-    },
-    MuiTextField: {
-      // Basic TextField style
-      styleOverrides: {
-        root: {
-          border: `1px solid #e0e0e0`, // Light grey border using the palette.grey.300
-          borderRadius: "4px",
-          "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#673ab7",
-          },
-        },
-      },
-    },
-    MuiTypography: {
-      styleOverrides: {
-        root: {
-          fontSize: "16px",
-        },
-      },
-    },
-    MuiInputBase: {
-      styleOverrides: {
-        root: {
-          height: "45px",
+          borderRadius: "16px",
+          boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.08)",
         },
       },
     },
