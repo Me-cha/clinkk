@@ -2,7 +2,7 @@ import {
   Box,
   Button,
   Container,
-  Grid2 as Grid,
+  Grid,
   Typography,
   useTheme,
 } from "@mui/material";

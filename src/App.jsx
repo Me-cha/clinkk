@@ -1,35 +1,18 @@
 import { Box } from "@mui/material";
-import { Routes, Route } from "react-router-dom";
-import AIAgentsSection from "./components/AIAgentsSection";
-import FeaturesSection from "./components/FeaturesSection";
-import StatsSection from "./components/StatsSection";
-import PolicyAnalyzer from "./pages/PolicyAnalyzer";
-import QuerySolver from "./pages/QuerySolver";
-import Summarizer from "./pages/Summarizer";
-import Navbar from "./components/Navbar";
-import HeroSection from "./components/HeroSection";
-
-function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <AIAgentsSection />
-      <FeaturesSection />
-      <StatsSection />
-    </>
-  );
-}
+import AIAgentsSection from "./components/AIAgentsSectionComponent";
+import FeaturesSection from "./components/FeaturesSectionComponent";
+import StatsSection from "./components/StatsSectionComponent";
+import Navbar from "./components/NavbarComponent";
+import HeroSection from "./components/HerosectionComponent";
 
 function App() {
   return (
     <Box>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/policy-analyzer" element={<PolicyAnalyzer />} />
-        <Route path="/query-solver" element={<QuerySolver />} />
-        <Route path="/summarizer" element={<Summarizer />} />
-      </Routes>
+      <HeroSection />
+      <AIAgentsSection />
+      <FeaturesSection />
+      <StatsSection />
     </Box>
   );
 }
