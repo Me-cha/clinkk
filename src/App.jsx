@@ -7,7 +7,7 @@ import PolicyAnalyzer from "./pages/PolicyAnalyzer";
 import QuerySolver from "./pages/QuerySolver";
 import Summarizer from "./pages/Summarizer";
 import Navbar from "./components/Navbar";
-import HeroSection from "../src/components/HeroSection";
+import HeroSection from "./components/HeroSection";
 
 function HomePage() {
   return (
