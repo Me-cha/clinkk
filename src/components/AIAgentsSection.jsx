@@ -11,7 +11,7 @@ import {
   IconButton,
   CircularProgress,
 } from "@mui/material";
-import { MessageSquare, Send, Bot, FileText, ArrowRight } from "lucide-react";
+import { Send, Bot, FileText, ArrowRight } from "lucide-react";
 import Markdown from "markdown-to-jsx";
 import axios from "axios";
 import { Summary } from "./summary";
