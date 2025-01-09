@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Box,
   Container,
@@ -20,6 +20,14 @@ export default function AIAgentsSection() {
   const [query, setQuery] = useState("");
   const [chatHistory, setChatHistory] = useState([]);
   const [loading, setLoading] = useState(false);
+  const chatContainerRef = useRef(null);
+
+  useEffect(() => {
+    if (chatContainerRef.current) {
+      chatContainerRef.current.scrollTop =
+        chatContainerRef.current.scrollHeight;
+    }
+  }, [chatHistory]);
 
   const handleQuerySubmit = async (questionText) => {
     const userQuery = questionText || query;
@@ -204,12 +212,22 @@ export default function AIAgentsSection() {
 
               {/* Chat History */}
               <Box
+                ref={chatContainerRef}
                 sx={{
                   flexGrow: 1,
                   mb: 3,
                   maxHeight: 400,
                   overflow: "auto",
                   px: 2,
+                  "&::-webkit-scrollbar": { display: "none" },
+                  "-ms-overflow-style": "none", // For Internet Explorer
+                  "scrollbar-width": "none", // For Firefox
+                }}
+                onWheel={(e) => {
+                  e.stopPropagation(); // Prevents page scroll
+                  if (chatContainerRef.current) {
+                    chatContainerRef.current.scrollTop += e.deltaY;
+                  }
                 }}
               >
                 {chatHistory.map((message, index) => (
