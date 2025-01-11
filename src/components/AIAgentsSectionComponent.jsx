@@ -50,7 +50,7 @@ export default function AIAgentsSection() {
         {
           type: "bot",
           content:
-            <Markdown>{response.data.summary.model_answer}</Markdown> ||
+            <Markdown>{response.data.response}</Markdown> ||
             "I apologize, but I could not find specific information about that.",
         },
       ]);
