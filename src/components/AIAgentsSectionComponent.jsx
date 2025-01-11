@@ -38,9 +38,10 @@ export default function AIAgentsSection() {
 
     try {
       const response = await axios.post(
-        "https://sarthi-zag1.onrender.com/v1/get-insurance-details",
+        "https://sarthi-zag1.onrender.com/v1/clinkk-chatbot",
         {
           userText: userQuery,
+          chat_id: sessionStorage.getItem("userId"),
         }
       );
 
