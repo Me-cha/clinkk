@@ -30,6 +30,7 @@ export default function AIAgentsSection() {
   }, [chatHistory]);
 
   const handleQuerySubmit = async (questionText) => {
+    const chat_id = sessionStorage.getItem("userId");
     const userQuery = questionText || query;
     if (!userQuery.trim()) return;
 
@@ -41,9 +42,12 @@ export default function AIAgentsSection() {
         "https://sarthi-zag1.onrender.com/v1/clinkk-chatbot",
         {
           userText: userQuery,
-          chat_id: sessionStorage.getItem("userId"),
+          chat_id: chat_id || null,
         }
       );
+      if (!chat_id) {
+        sessionStorage.setItem("userId", response.data.chat_id);
+      }
 
       setChatHistory((prev) => [
         ...prev,
